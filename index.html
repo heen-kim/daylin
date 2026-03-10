@@ -3,47 +3,205 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daylin | 고민 없이 쓰는 하루</title>
+    <title>Daylin</title>
     <link rel="stylesheet" href="./css/style.css">
+    <script src="./script/script.js" defer></script>
 </head>
 <body>
     <header class="header">
         <h1 class="logo">Daylin</h1>
         <nav class="nav">
-            <a href="#">Shop</a>
-            <a href="#">Brand</a>
-            <a href="#">Review</a>
+            <a href="#">SHOP</a>
+            <a href="#">BEST</a>
+            <a href="#">EVENT</a>
+            <a href="#">STORY</a>
+            <a href="#">C/S CENTER</a>                        
         </nav>
     </header>
 
     <main>
-        <section class="hero">
-            <div class="hero-content">
+        <section class="hero split-layout">            
+            <div class="hero-text-side">                
+                <h2 class="main-title">고민 없이 쓰는 하루</h2> 
                 <p class="sub-title">자극은 줄이고, 균형은 지키다</p>
-                <h2 class="main-title">고민 없이 쓰는 하루</h2>
                 <button class="btn-primary">제품 보러가기</button>
+            </div>
+            <div class="hero-image-side">
+                <img src="./images/bubble.png" alt="버블이미지">
             </div>
         </section>
 
-        <section class="products">
+        <section class="best-items section-padding">
             <div class="container">
-                <h3 class="section-title">Daily Routine</h3>
+                <div class="section-header">
+                    <h3 class="section-title">BEST &nbsp;ITEMS</h3>
+                    <p class="section-desc">가장 많은 사랑을 받는 데이린의 베스트셀러</p>
+                </div>
+                
+                <div class="best-scroll-wrap">
+                    <article class="best-item-card">
+                        <div class="best-img"></div>
+                        <div class="best-info">
+                            <span class="rank">01</span>
+                            <h4>헤어로스 샴푸</h4>
+                            <p>#두피강화 #베스트셀러</p>
+                        </div>
+                    </article>
+
+                    <article class="best-item-card">
+                        <div class="best-img"></div>
+                        <div class="best-info">
+                            <span class="rank">02</span>
+                            <h4>데이린 바디워시</h4>
+                            <p>#수분밸런스 #편안한향</p>
+                        </div>
+                    </article>
+
+                    <article class="best-item-card">
+                        <div class="best-img"></div>
+                        <div class="best-info">
+                            <span class="rank">03</span>
+                            <h4>데이린 수분크림</h4>
+                            <p>#장벽강화 #리페어</p>
+                        </div>
+                    </article>
+
+                    <article class="best-item-card">
+                        <div class="best-img"></div>
+                        <div class="best-info">
+                            <span class="rank">04</span>
+                            <h4>데이린 핸드워시</h4>
+                            <p>#항균 #직관적정보</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="products section-padding bg-light">
+            <div class="container">
+                <div class="section-header">
+                    <h3 class="section-title">우리의 기준, 당신의 루틴</h3>
+                    <div class="tab-buttons">
+                        <button class="tab-btn active" data-target="daily">데일리 루틴</button>
+                        <button class="tab-btn" data-target="repair">리페어 루틴</button>
+                    </div>
+                </div>
+                <div class="tab-content active" id="daily">
+                    <div class="product-grid">
+                        <article class="product-card">
+                            <div class="product-img bg-shampoo">
+                                <span class="badge-new">NEW</span> 
+                            </div>
+                            <div class="product-info">
+                                <p class="tag">#저자극 #데일리케어</p>
+                                <h4>데이린 샴푸</h4>
+                                <p class="desc">매일 감아도 부담 없는 순한 세정력</p>
+                            </div>
+                        </article>
+
+                        <article class="product-card">
+                            <div class="product-img bg-bodywash"></div>
+                            <div class="product-info">
+                                <p class="tag">#수분밸런스 #편안한향</p>
+                                <h4>데이린 바디워시</h4>
+                                <p class="desc">샤워 후에도 당김 없는 촉촉함</p>
+                            </div>
+                        </article>
+
+                        <article class="product-card">
+                            <div class="product-img bg-handwash"></div>
+                            <div class="product-info">
+                                <p class="tag">#항균 #직관적정보</p>
+                                <h4>데이린 핸드워시</h4>
+                                <p class="desc">잔여물 없이 깔끔하고 개운한 마무리</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+            <div class="tab-content" id="repair">
                 <div class="product-grid">
                     <article class="product-card">
-                        <div class="product-img"></div>
-                        <h4>데이린 샴푸</h4>
-                        <p>#저자극 #데일리케어</p>
+                        <div class="product-img bg-cleansing"></div>
+                        <div class="product-info">
+                            <p class="tag">#민감성피부 #진정효과</p>
+                            <h4>데이린 폼클렌징</h4>
+                            <p class="desc">예민한 피부를 위한 약산성 클렌저</p>
+                        </div>
                     </article>
+
                     <article class="product-card">
-                        <div class="product-img"></div>
-                        <h4>데이린 바디워시</h4>
-                        <p>#수분밸런스 #편안한향</p>
+                        <div class="product-img bg-cream">
+                            <span class="badge-best">BEST</span>
+                        </div>
+                        <div class="product-info">
+                            <p class="tag">#장벽강화 #리페어</p>
+                            <h4>데이린 수분크림</h4>
+                            <p class="desc">무너진 균형을 되찾아주는 깊은 보습</p>
+                        </div>
                     </article>
+
                     <article class="product-card">
-                        <div class="product-img"></div>
-                        <h4>데이린 핸드워시</h4>
-                        <p>#항균 #직관적정보</p>
+                        <div class="product-img bg-bodylotion"></div>
+                        <div class="product-info">
+                            <p class="tag">#건조함해결 #고보습</p>
+                            <h4>데이린 바디로션</h4>
+                            <p class="desc">각질을 잠재우는 부드러운 텍스처</p>
+                        </div>
                     </article>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <section class="promotion section-padding">
+            <div class="container">
+                <div class="promo-banner">
+                    <div class="promo-text">
+                        <span class="promo-badge">온라인 단독 혜택</span>
+                        <h3>어디서든 흔들림 없는 루틴<br>TRAVEL KIT</h3>
+                        <p>여행지에서도 데이린과 함께<br>고민 없는 하루를 보내세요.</p>
+                        <button class="btn-outline">자세히 보기</button>
+                    </div>
+                    
+                    <div class="promo-image">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="magazine section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <h3 class="section-title">MAGAZINE</h3>
+                    <p class="section-desc">일상을 기준으로 만든 클린 케어 이야기</p>
+                </div>
+                
+                <div class="magazine-grid">
+                    
+                    <article class="mag-item item-large">
+                        <div class="mag-img bg-img-1"></div> 
+                        <div class="mag-text">
+                            <h4>특별하지 않아도 괜찮은</h4>
+                            <p>매일 반복해도 부담 없는 기준을 담았습니다.</p>
+                        </div>
+                    </article>
+
+                    <article class="mag-item item-small-1">
+                        <div class="mag-img bg-img-2"></div>
+                        <div class="mag-text">
+                            <h4>클린 케어의 시작</h4>
+                        </div>
+                    </article>
+
+                    <article class="mag-item item-small-2">
+                        <div class="mag-img bg-img-3"></div>
+                        <div class="mag-text">
+                            <h4>욕실에 스며든 휴식</h4>
+                        </div>
+                    </article>
+                
                 </div>
             </div>
         </section>

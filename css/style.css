@@ -9,7 +9,7 @@ body { font-family: 'Pretendard', sans-serif; color: #333; line-height: 1.6; bac
     --gray-light: #F8F9FA;
 }
 
-/* Header */
+/* ------ Header ------ */
 .header {
     display: flex;
     justify-content: space-between;
@@ -20,17 +20,50 @@ body { font-family: 'Pretendard', sans-serif; color: #333; line-height: 1.6; bac
 .logo { font-size: 24px; color: var(--primary-blue); font-weight: 700; }
 .nav a { text-decoration: none; color: #666; margin-left: 20px; font-size: 14px; }
 
-/* Hero Section */
-.hero {
-    height: 60vh;
+/* ------ Hero Section ------ */
+.hero.split-layout {
+    height: 80vh; /* 화면을 좀 더 시원하게 쓰기 위해 기존 60vh에서 늘림 */
     display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--gray-light); /* 실제 포폴에선 감성적인 이미지 배경 사용 권장 */
-    text-align: center;
+    flex-direction: row; /* 좌우 가로 배치 */
+    align-items: center; 
+    background-color: var(--bg-white); /* 텍스트 쪽은 깔끔한 흰색 배경 */
 }
-.sub-title { color: var(--primary-blue); font-weight: 500; margin-bottom: 10px; }
-.main-title { font-size: 42px; margin-bottom: 30px; }
+
+/* 좌측 텍스트 영역 (50%) */
+.hero-text-side {
+    flex: 1;
+    padding: 0 10%; /* 텍스트 주변에 넉넉한 여백(숨통) 부여 */
+    text-align: left; /* 기존 중앙 정렬에서 좌측 정렬로 변경 */
+}
+
+.hero-text-side .main-title { 
+    font-size: 48px; /* 스플릿 화면에 맞춰 폰트 크기 살짝 키움 */
+    line-height: 1.3; /* 줄바꿈 시 간격 조정 */
+    margin-bottom: 16px; 
+}
+
+.hero-text-side .sub-title { 
+    color: var(--primary-blue); 
+    font-weight: 600;
+    margin-bottom: 40px; 
+    font-size: 16px;
+}
+
+/* 우측 이미지 영역 (50%) */
+.hero-image-side {
+    flex: 2;
+    height: 100%; 
+    background-color: var(--gray-light);
+    overflow: hidden; /* 혹시라도 이미지가 삐져나가는 것을 방지 */
+}
+
+/* 추가할 코드: img 태그가 영역을 예쁘게 덮도록 설정 */
+.hero-image-side img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 이미지가 찌그러지지 않고 영역을 꽉 채우게 만드는 핵심 마법! ⭐ */
+    object-position: center; /* 이미지의 중앙을 기준으로 보여줌 */
+}
 
 /* Button */
 .btn-primary {
@@ -43,21 +76,458 @@ body { font-family: 'Pretendard', sans-serif; color: #333; line-height: 1.6; bac
 }
 .btn-primary:hover { opacity: 0.8; }
 
-/* Products Grid */
-.products { padding: 80px 5%; }
-.section-title { text-align: center; margin-bottom: 50px; font-size: 28px; }
-.product-grid {
+/* ------ BEST ITEMS ------ */
+/* 섹션 공통 여백 (숨통을 트여주는 역할) */
+.section-padding {
+    padding: 100px 5%; 
+}
+
+/* 섹션 설명 텍스트 */
+.section-desc {
+    text-align: center;
+    color: #666;
+    margin-top: -20px;
+    margin-bottom: 50px;
+    font-size: 16px;
+}
+
+/* 가로 스크롤 래퍼 (핵심 CSS ⭐) */
+.best-scroll-wrap {
     display: flex;
-    gap: 20px;
-    justify-content: space-between;
+    gap: 24px; /* 카드 사이 간격 */
+    overflow-x: auto; /* 넘치는 부분은 가로로 스크롤 되게 설정 */
+    padding-bottom: 30px; /* 그림자와 스크롤바가 잘리지 않도록 하단 여백 부여 */
+    
+    /* 앱처럼 부드럽게 딱딱 붙는 스와이프 효과 */
+    scroll-snap-type: x mandatory; 
+    
+    /* 미관을 해치는 기본 스크롤바 숨기기 */
+    -ms-overflow-style: none; /* IE, Edge */
+    scrollbar-width: none; /* Firefox */
 }
-.product-card { flex: 1; text-align: center; }
+
+/* 크롬, 사파리 등 웹킷 기반 브라우저 스크롤바 숨기기 */
+.best-scroll-wrap::-webkit-scrollbar {
+    display: none;
+}
+
+/* 개별 베스트 아이템 카드 */
+.best-item-card {
+    /* PC 기준: 3개가 딱 맞게 보이고, 4번째가 살짝 걸쳐서 보이게 설정 */
+    flex: 0 0 calc(33.333% - 16px); 
+    min-width: 260px; /* 모바일에서 카드가 너무 작아지지 않게 방어 (반응형 대비) */
+    
+    /* 스크롤 시 카드의 시작 부분에 화면이 딱 멈추도록 설정 */
+    scroll-snap-align: start; 
+    
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+/* 마우스 호버 시 살짝 떠오르는 피드백 */
+.best-item-card:hover {
+    transform: translateY(-8px);
+}
+
+/* 베스트 제품 이미지 영역 (세로로 살짝 길게 빼서 세련미 강조) */
+.best-img {
+    background-color: var(--gray-light);
+    aspect-ratio: 1/1; 
+    border-radius: 8px; 
+    margin-bottom: 20px;
+}
+
+/* 랭킹 및 정보 영역 */
+.best-info {
+    text-align: left; /* 깔끔한 좌측 정렬 */
+}
+
+.best-info .rank {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary-blue);
+    margin-bottom: 8px;
+    border-bottom: 2px solid var(--primary-blue); /* 순위 강조용 밑줄 */
+}
+
+.best-info h4 {
+    font-size: 18px;
+    margin-bottom: 4px;
+    color: #333;
+}
+
+.best-info p {
+    font-size: 14px;
+    color: #888;
+}
+
+/* --- Products --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.products { padding: 80px 5%; }
+
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title { 
+    font-size: 28px; 
+    margin-bottom: 30px; 
+}
+
+/* 탭 버튼 스타일 */
+.tab-buttons {
+    display: inline-flex;
+    gap: 30px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: #999;
+    cursor: pointer;
+    padding: 10px 5px;
+    font-family: inherit;
+    position: relative;
+    transition: color 0.3s;
+}
+
+/* 활성화된 탭 버튼 */
+.tab-btn.active {
+    color: var(--primary-blue);
+    font-weight: 600;
+}
+
+/* 활성화된 버튼 아래에 생기는 파란색 밑줄 (가상 요소 활용) */
+.tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -12px; /* border-bottom 위치와 딱 맞춤 */
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--primary-blue);
+}
+
+/* 탭 콘텐츠 영역 */
+.tab-content {
+    display: none; /* 기본적으로는 모두 숨김 */
+    animation: fadeIn 0.5s ease; /* 탭 전환 시 부드러운 등장 효과 */
+}
+
+.tab-content.active {
+    display: block; /* 활성화된 콘텐츠만 보임 */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 세련된 3열 제품 그리드 (수정 및 추가됨) --- */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 정확히 3등분 */
+    gap: 30px; /* 카드 사이의 넉넉한 여백 */
+    margin-top: 40px;
+}
+
+/* 개별 제품 카드 */
+.product-card {
+    cursor: pointer;
+    text-align: left; /* 미니멀한 느낌을 위해 좌측 정렬 */
+}
+
+/* 마우스 올렸을 때 제품 이미지가 살짝 떠오르는 반응 */
+.product-card:hover .product-img {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 86, 179, 0.08);
+}
+
+/* 제품 이미지 영역 */
 .product-img {
-    background-color: #eee;
-    aspect-ratio: 1/1.2;
-    margin-bottom: 15px;
-    border-radius: 4px; /* 미니멀한 느낌을 위해 아주 살짝만 곡선 처리 */
+    background-color: #F8F9FA;
+    aspect-ratio: 1/1;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    position: relative; /* 뱃지를 띄우기 위한 기준점 */
+    transition: all 0.3s ease;
+    background-size: cover;
+    background-position: center;
 }
+
+/* 뱃지 (NEW, BEST 등) */
+.badge-new, .badge-best {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 4px;
+}
+.badge-new { background-color: #333; color: #fff; }
+.badge-best { background-color: var(--primary-blue); color: #fff; }
+
+/* 텍스트 정보 영역 */
+.product-info .tag {
+    color: var(--primary-blue);
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.product-info h4 {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.product-info .desc {
+    font-size: 14px;
+    color: #777;
+    line-height: 1.5;
+}
+
+/* ------ Promotion(TRAVEL KIT) ------ */
+/* 프로모션 배너를 하나의 거대한 둥근 카드처럼 만듭니다 */
+.promo-banner {
+    display: flex;
+    background-color: #F5F7FA; /* 아주 연하고 시원한 쿨톤 틴트 배경 */
+    border-radius: 20px; /* 데이린의 부드러움을 나타내는 둥근 모서리 */
+    overflow: hidden; /* 자식 요소(이미지)가 둥근 모서리를 삐져나가지 않게 방어 */
+    align-items: center;
+}
+
+/* 배너 좌측 텍스트 영역 */
+.promo-text {
+    flex: 1; /* 좌우 5:5 비율 맞추기 */
+    padding: 60px 8%; /* 텍스트 주변에 시원한 여백 */
+    text-align: left;
+}
+
+/* 시선을 끄는 작은 뱃지 포인트 */
+.promo-badge {
+    display: inline-block;
+    background-color: var(--primary-blue);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 30px; /* 완전한 캡슐 형태 */
+    margin-bottom: 20px;
+}
+
+.promo-text h3 {
+    font-size: 32px;
+    line-height: 1.4;
+    color: #333;
+    margin-bottom: 16px;
+}
+
+.promo-text p {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 32px;
+    line-height: 1.6;
+}
+
+/* 아웃라인(테두리) 형태의 서브 버튼 */
+.btn-outline {
+    background-color: transparent;
+    color: var(--primary-blue);
+    border: 1px solid var(--primary-blue);
+    padding: 12px 30px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+}
+
+/* 마우스 호버 시 파란색으로 채워지는 애니메이션 */
+.btn-outline:hover {
+    background-color: var(--primary-blue);
+    color: #fff;
+}
+
+/* 배너 우측 이미지 영역 */
+.promo-image {
+    flex: 1; /* 좌우 5:5 비율 맞추기 */
+    height: 420px; /* 배너의 전체 높이를 결정 */
+    background-color: #E2E8F0; /* 이미지 로딩 전 보이거나 임시로 쓰는 배경색 */
+    background-image: url('travel-kit-mockup.jpg'); /* 실제 피그마에서 추출한 이미지 연결 */
+    background-size: cover;
+    background-position: center;
+}
+
+/* ------ MAGAZINE ------ */
+/* CSS Grid를 활용한 비대칭 레이아웃 설정 */
+.magazine-grid {
+    display: grid;
+    /* 1fr 1fr: 좌우 공간을 1:1로 정확히 반으로 나눔 */
+    grid-template-columns: 1fr 1fr; 
+    /* 세로 행은 내용물에 맞게 자동으로 잡힘 */
+    grid-template-rows: auto auto; 
+    gap: 24px; /* 사진 사이의 시원한 여백 */
+}
+
+/* 개별 매거진 카드 기본 속성 */
+.mag-item {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden; /* 마우스 호버 시 이미지가 삐져나가지 않게 */
+    cursor: pointer;
+}
+
+/* 왼쪽 큰 아이템: 1번째 칸부터 시작해서 세로로 2줄을 모두 차지함 */
+.item-large {
+    grid-column: 1 / 2;
+    grid-row: 1 / 3; 
+}
+
+/* 오른쪽 작은 아이템들 위치 지정 */
+.item-small-1 {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+}
+.item-small-2 {
+    grid-column: 2 / 3;
+    grid-row: 2 / 3;
+}
+
+/* 화보 이미지 영역 */
+.mag-img {
+    background-color: var(--gray-light);
+    width: 100%;
+    height: 100%;
+    min-height: 300px; /* 오른쪽 작은 사진들의 기본 높이 */
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.6s ease; /* 호버 시 아주 부드럽게 줌인 */
+}
+
+/* 왼쪽 큰 사진은 더 길게 설정 */
+.item-large .mag-img {
+    min-height: 624px; 
+}
+
+/* 마우스 올렸을 때 이미지 살짝 확대되는 감성 애니메이션 */
+.mag-item:hover .mag-img {
+    transform: scale(1.05);
+}
+
+/* 이미지 위에 올라가는 텍스트 그라데이션 커버 */
+.mag-text {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 40px 30px 30px;
+    /* 텍스트가 잘 보이도록 아래에서 위로 어두워지는 그라데이션 배경 */
+    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+    color: #fff;
+    pointer-events: none; /* 텍스트 위에 마우스가 있어도 이미지 호버가 작동하도록 */
+}
+
+.mag-text h4 {
+    font-size: 24px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.mag-text p {
+    font-size: 15px;
+    opacity: 0.9; /* 살짝 투명하게 하여 세련미 더함 */
+}
+
+/* 실제 Figma에서 만든 이미지를 넣을 곳 (임시 색상 추가) */
+.bg-img-1 { background-color: #d1d5db; background-image: url('mag-1.jpg'); }
+.bg-img-2 { background-color: #e5e7eb; background-image: url('mag-2.jpg'); }
+.bg-img-3 { background-color: #f3f4f6; background-image: url('mag-3.jpg'); }
 
 /* Footer */
 .footer { padding: 40px; text-align: center; border-top: 1px solid #eee; font-size: 12px; color: #999; }
+
+/* =========================================
+   📱 Mobile Responsive (가로 768px 이하)
+========================================= */
+@media (max-width: 768px) {
+    
+    /* 1. 공통 여백 및 폰트 크기 조정 */
+    .section-padding { padding: 60px 5%; }
+    .section-title { font-size: 24px; margin-bottom: 20px; }
+
+    /* 2. Header (내비게이션 메뉴 숨기거나 스크롤하게 처리) */
+    .header { flex-direction: column; gap: 15px; padding: 15px 5%; }
+    .nav { width: 100%; overflow-x: auto; white-space: nowrap; padding-bottom: 5px; text-align: center; }
+    .nav a { margin: 0 10px; font-size: 13px; }
+
+    /* 3. Hero Section (스플릿 레이아웃 -> 상하 배치로 변경) */
+    .hero.split-layout { 
+        flex-direction: column; 
+        height: auto; /* 고정 높이 해제 */
+    }
+    .hero-text-side { 
+        width: 100%; 
+        padding: 50px 5%; 
+        text-align: center; /* 모바일에서는 중앙 정렬이 안정적입니다 */
+    }
+    .hero-text-side .main-title { font-size: 36px; }
+    .hero-image-side { 
+        width: 100%; 
+        height: 60vh; /* 모바일 화면에 맞게 이미지 높이 조정 */
+    }
+
+    /* 4. BEST ITEMS (가로 스와이프 유지 + 모바일 크기 최적화) */
+    .best-scroll-wrap {
+        gap: 16px; /* 모바일에서는 카드 사이 간격을 조금 좁힘 */
+        padding-bottom: 20px;
+    }
+    .best-item-card {
+        /* 화면 너비의 75%만 차지하게 하여, 다음 제품이 잘려 보이도록 유도 (스와이프 힌트) */
+        flex: 0 0 75%; 
+        min-width: auto; /* PC에서 설정한 260px 고정 해제 */
+    }
+
+    /* 5. Products (3열 그리드 -> 1열 그리드로 변경) */
+    .product-grid { 
+        grid-template-columns: 1fr; /* 1줄에 1개씩 꽉 차게 */
+        gap: 40px; 
+    }
+    
+    /* 6. Promotion (가로 배너 -> 세로형 카드로 변경) */
+    .promo-banner { 
+        flex-direction: column; 
+    }
+    .promo-text { 
+        padding: 40px 5%; 
+        text-align: center; 
+    }
+    .promo-image { 
+        width: 100%; 
+        height: 300px; 
+    }
+
+    /* 7. Magazine (비대칭 그리드 -> 1열 세로 배치로 변경) */
+    .magazine-grid { 
+        grid-template-columns: 1fr; /* 1열로 변경 */
+        grid-template-rows: auto; 
+    }
+    /* 그리드 위치 설정 초기화 (순서대로 떨어지게 만듦) */
+    .item-large, .item-small-1, .item-small-2 {
+        grid-column: auto;
+        grid-row: auto;
+    }
+    .item-large .mag-img, .mag-img {
+        min-height: 400px; /* 모바일에서는 사진 높이를 통일하여 깔끔하게 */
+    }
+}
